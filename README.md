@@ -2,7 +2,7 @@
 
 本仓库的主要研究是**结构支配的极值、等号图与稳定性**。基础两稿先求出最大度受限时的精确支配比例，再将森林支配和二部支配纳入统一的退化支配框架。方向 A 研究哪些图达到或接近这个极值。方向 B 和 C 在同一问题上进一步限制原图，分别考察最小度、退化度、树宽或禁团条件如何改变精确常数与等号图。
 
-The structural domination program starts with exact maximum-degree bounds and continues in three directions: equality and stability (A), minimum degree at least two (B), and additional restrictions on the host graph (C). The repository also includes a separate zero-forcing counting counterexample and a companion Lean formalization.
+The structural domination program starts with exact maximum-degree bounds and continues in three directions: equality and stability (A), minimum degree at least two (B), and additional restrictions on the host graph (C). The QWSE manuscript develops the weighted selection step used in this program. The repository also includes a separate zero-forcing counting counterexample and a companion Lean formalization.
 
 ## 研究路线与阅读入口
 
@@ -13,6 +13,7 @@ The structural domination program starts with exact maximum-degree bounds and co
 | A · 等号与稳定性 | 固定基础Ⅱ的图类和常数，刻画取等图并估计接近等号时的删点距离。 | [方向 A 研究稿（PDF）](output/pdf/direction_A_equality_stability_proof.pdf) |
 | B · 最小度至少二 | 加入最小度条件后，原有叶冠锐例被排除，半数范围和等号图如何变化？ | [方向 B 研究稿（PDF）](output/pdf/direction_B_min_degree_two_proof.pdf) |
 | C · 退化度、树宽与禁团 | 保留最大度约束，再限制原图的结构，哪些比例可以进一步精确求出？ | [方向 C 研究稿（PDF）](output/pdf/direction_C_research_paper.pdf) |
+| QWSE · 加权选择与稳定性 | 核心中可选的诱导退化子图，何时比随机排列基准更重？多出的权重能说明什么结构？ | [QWSE 合并研究稿（PDF）](output/pdf/QWSE_merged.pdf) |
 
 ## 共同基础 · 精确常数与加权核心
 
@@ -61,6 +62,14 @@ C 继续使用同一支配参数，保留最大度上界 Δ，再加入**原图*
 
 [方向 C PDF](output/pdf/direction_C_research_paper.pdf)
 
+## QWSE · 加权诱导退化选择的局部补偿与稳定性
+
+前面的结构支配证明先把原图归约到带权核心，再用随机排列选出诱导退化子图。QWSE 单独研究这一步，比较最大可选权重与随机排列基准，并用两者的差衡量图离等号结构有多远。这个问题也承接了方向 A 的等号与稳定性分析。
+
+当所研究的带权图最小度至少为 k + 1 时，合稿给出两种局部补偿。非单纯顶点的权重按其度数平方折算，系数可取与 k 无关的正常数。闭邻域的团缺额也有相应补偿，其最优系数随 k 按 1/(k + 1) 的数量级变化。稿件同时给出加权删点稳定性、局部分数退化覆盖和限制这些界的反例。
+
+将补偿界代回结构支配转移时，最小度条件要在**核心图**上核对。原 W10 的局部 Reed 型需求对每个 k ≥ 1 都有反例，修正形式仍开放。合稿附有 W1–W11 的原编号对照，数学结论待独立审查。 [合稿 PDF](output/pdf/QWSE_merged.pdf) · [Markdown 源稿](output/pdf/QWSE_merged.md?plain=1)
+
 ## 独立研究 · 零强制配置计数
 
 396 点树反例属于零强制计数问题。构造从一个根连出 5 个分支中心，并在每个中心接 26 条三边臂。直接计数得到的合法配置子族已超过 8 的 198 次方，否定手稿所述的配置计数上界。证书含边表和整数不等式，程序还从三个不同的根复算树动态规划。 [反例 PDF](output/pdf/zero-forcing-396-vertex-counterexample.pdf) · [直接计数证明](repro/zero-forcing/counterexample_proof.md) · [边表与整数证书](repro/zero-forcing/counterexample_certificate.json)
@@ -100,4 +109,4 @@ python repro/zero-forcing/counterexample_verify.py
 
 ## 引用与版本
 
-引用某个结论时，请写明手稿标题、相关定理或章节及所用版本。方向 A、B、C 的研究稿可按 PDF 首页日期和 GitHub 文件的固定链接引用。引用首版的计算代码或数据时，请注明 [`v0.1.0` 发布版本](https://github.com/shouanrenhechun/Graph/releases/tag/v0.1.0)与脚本或证书名称。机器可读引用信息见 [CITATION.cff](CITATION.cff)。
+引用某个结论时，请写明手稿标题、相关定理或章节及所用版本。方向 A、B、C 和 QWSE 研究稿可按 PDF 首页日期和 GitHub 文件的固定链接引用。引用首版的计算代码或数据时，请注明 [`v0.1.0` 发布版本](https://github.com/shouanrenhechun/Graph/releases/tag/v0.1.0)与脚本或证书名称。机器可读引用信息见 [CITATION.cff](CITATION.cff)。
