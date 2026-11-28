@@ -1,0 +1,13 @@
+'ForestBipartite.weighted_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestBipartite.forest_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestBipartite.corona_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestBipartite.theorem_1_1_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestBipartite.theorem_1_1_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestBipartite.small_exact_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestBipartite.connected_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestBipartite.exact_degree_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestBipartite.gamma_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+ForestBipartite.theorem_1_1_closed_form (Δ : ℕ) (hΔ : 4 ≤ Δ) :
+  ForestBipartite.optimalParameter Δ ∈ Finset.Icc 1 (Δ - 2) ∧
+    ForestBipartite.cForest Δ = ForestBipartite.candidate Δ (ForestBipartite.optimalParameter Δ) ∧
+      ForestBipartite.cBip Δ = ForestBipartite.candidate Δ (ForestBipartite.optimalParameter Δ)

@@ -1,0 +1,8 @@
+Verified: 2026-11-29 (Asia/Shanghai)
+Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+mathlib: c55e6e786f49471c72fbddbec5415808896aec1e
+Command: ./build.ps1
+Build completed successfully (1643 jobs).
+Command: lake env lean Audit.lean
+Axiom audit: standard Lean axioms only (propext, Classical.choice, Quot.sound).
+Source scan: no placeholder proofs, additional axioms, or native_decide.

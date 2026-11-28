@@ -6,6 +6,8 @@
 
 Exact extremal constants, equality cases, and stability for structural domination, with sharp compensation for weighted induced degenerate selection.
 
+**已完成 Lean 核验：** [基础论文主定理的全参数形式化](formalization/ForestBipartite/README.md)已实际编译通过，覆盖共同精确常数、根式取整通项、小参数以及连通图和精确最大度版本。源码、论文对应表和公理依赖审计随工程公开。
+
 ## 主要成果
 
 全文研究有限简单图。记 n 为顶点数，γₖ(G) 为使所选顶点诱导 k 退化图的最小支配集大小。特别地，γ₁ 是森林支配数。极值常数表示相应图类中 γₖ(G)/n 的上确界。
@@ -35,7 +37,7 @@ a_{\Delta}
 
 当 Δ = 1、2、3 时，两个常数均为 **1/2**。完全图叶冠达到上界，例如 Δ = 6 时，精确比例为 **8/15**。
 
-[基础论文 PDF](output/pdf/forest_bipartite_domination_theorem.pdf)
+[基础论文 PDF](output/pdf/forest_bipartite_domination_theorem.pdf) · [Lean 主定理源码](formalization/ForestBipartite/ForestBipartite/Main.lean) · [形式化说明与构建方法](formalization/ForestBipartite/README.md)
 
 ### 2. 一般退化支配的精确公式
 
@@ -297,11 +299,31 @@ python repro/zero-forcing/counterexample_verify.py
 
 这些脚本的覆盖范围见各自的[结构支配说明](repro/domination/README.md)与[零强制说明](repro/zero-forcing/README.md)。A、B、C 各稿中的一般性定理和有限计算分别以稿内说明为准。
 
-## Lean 形式化范围
+## Lean 形式化与核验
 
-配套仓库 [Myproofone v0.1.0](https://github.com/shouanrenhechun/Myproofone/releases/tag/v0.1.0) 收录最大度至多六的二部支配工程，包括上界、达到上界的五核心叶冠图，以及极值 $c_6=8/15$ 的 Lean 陈述和证明代码。Lean 与 mathlib 版本由项目文件固定，构建命令见[配套仓库 README](https://github.com/shouanrenhechun/Myproofone#readme)。
+本仓库的 [ForestBipartite 工程](formalization/ForestBipartite/README.md)完成基础论文主定理 1.1 的完整证明链，**覆盖全部最大度参数，包含森林支配和二部支配两种真实上确界**。它使用 mathlib 的实际诱导无环图与二着色定义；核心存在性、全排列计数、加权森林选择、外部补全、叶冠锐例和整数优化均已证明。
 
-一般转移原理的 [Lean 笔记](https://github.com/shouanrenhechun/Myproofone/blob/v0.1.0/notes/DominationTransfer.lean)覆盖补全、预算和若干候选公式的恒等式，作为独立的部分形式化收录。笔记的编译待核验，全参数定理的形式化仍待完成。
+| 已形式化的结论 | 源码入口 |
+| --- | --- |
+| 有限最大值公式、根式取整通项、连通图与最大度恰为 Δ 的版本（后两项 Δ ≥ 4） | [Main.lean](formalization/ForestBipartite/ForestBipartite/Main.lean) |
+| 一般图的森林支配上界及逐核心预算 | [Budget.lean](formalization/ForestBipartite/ForestBipartite/Budget.lean) |
+| k ≥ 2、a ≥ 1 的完全图叶冠的两种精确支配数、上确界闭合 | [Extremal.lean](formalization/ForestBipartite/ForestBipartite/Extremal.lean) |
+| Δ = 1、2、3 的半数值，以及最大度六的共同极值 8/15 | [LowDegrees.lean](formalization/ForestBipartite/ForestBipartite/LowDegrees.lean) |
+| 论文逐节对应与尚未覆盖的附带命题 | [PAPER_MAP.md](formalization/ForestBipartite/PAPER_MAP.md) |
+
+**2026-11-29 已实际编译并审计通过。** Lean 与 mathlib 固定为 `v4.35.0-rc3`，mathlib 提交及依赖由工程文件锁定。最终定理仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`，没有 `sorry`、自定义公理或 `native_decide`。详见[构建记录](formalization/ForestBipartite/verification/build.txt)与[公理审计输出](formalization/ForestBipartite/verification/axioms.txt)。
+
+首次配置请按[工程说明](formalization/ForestBipartite/README.md)安装固定版本并获取依赖缓存，随后运行：
+
+```sh
+cd formalization/ForestBipartite
+lake build
+lake env lean Audit.lean
+```
+
+当前范围是基础论文主定理及上述版本。孤立顶点修正、渐近展开、逐图差异例子及附录 A 尚未纳入；方向 A/B/C 和 QWSE 的一般定理也未由此工程完成形式化。
+
+配套仓库 [Myproofone v0.1.0](https://github.com/shouanrenhechun/Myproofone/releases/tag/v0.1.0) 保留早期最大度至多六的二部支配工程。一般 k 退化支配转移的 [Lean 笔记](https://github.com/shouanrenhechun/Myproofone/blob/v0.1.0/notes/DominationTransfer.lean)仍属于独立的部分形式化，其编译与全参数一般转移定理尚待完整核验；这与本仓库已完成的森林/二部主定理工程分别说明。
 
 ## 其他研究方向
 

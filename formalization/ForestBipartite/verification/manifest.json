@@ -1,0 +1,38 @@
+{
+  "verified_date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "lean": "4.35.0-rc3",
+  "mathlib_commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+  "paper_git_blob": "e1713b15367c719b33404e0eecdb83acda7d11bd",
+  "paper_sha256": "36f78aba1d83ad23b26626227311d88730fdd4a5d3517a869fddb94af4c9cb87",
+  "scope": "Theorem 1.1 including finite maximum and ceiling closed form; small maximum degrees; connected and exact-degree variants for Delta >= 4. See PAPER_MAP.md for excluded auxiliary statements.",
+  "kernel_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "files": {
+    ".gitignore": "7948e67b15cc30875a664400f9ef5b4536e58194ef5df233c2f16f075c3f75d4",
+    "Audit.lean": "221114259fbc1a258e48ca296a02520310a8a961d626e88ea2d9b4a65c686244",
+    "build.ps1": "27328b0ff2ae0807e04b7185896e72980de11655a53930179a6a97cdd1de871c",
+    "ForestBipartite/Basic.lean": "cce03928362be86b3887f371e9c0814c74734616fd2383a3fe31201c808871d2",
+    "ForestBipartite/Budget.lean": "e049e659d052be5654215b86925f3047eeb82c5b83d94b27c2ab251b9e5cfc5b",
+    "ForestBipartite/Completion.lean": "a14a10ef7e4177d9eb017feea089716a0a4689f889c138ebf435ff865bb5a021",
+    "ForestBipartite/Core.lean": "ceca36b633dc86a0ce5fc8f54e104e1dc59406d7ac8ab6119cdb7ef7c14950f1",
+    "ForestBipartite/Corona.lean": "2a39a39fe69721e0a4de04062270423030a4dd1d900b59a49560573f63cdb52f",
+    "ForestBipartite/Extremal.lean": "dd7233da543c9e67bfd6e4c6cf718b568db2cfc3cabbdca066868dcbc6e13943",
+    "ForestBipartite/LowDegrees.lean": "4cf157749245a755a8d26e5b7fee0f3a95999309bf960efb6dc9932fcfdc1111",
+    "ForestBipartite/Main.lean": "9885114910602ec0fdf0e12d43a25e10941562dae5387486405a1faa0425f2af",
+    "ForestBipartite/Optimization.lean": "b836069ceb6b1efa447c29e7ac57207085ab9c24dae918312b4d41b814c3df04",
+    "ForestBipartite/RankProbability.lean": "64ae5a7f9876f3e5ffc2994f21d7c804904fd7db74400334885b5d2edfc30f1e",
+    "ForestBipartite/WeightedForest.lean": "75412d1d9838870522298eeede54db44e97e08544633f23bc0e79559e49780ec",
+    "ForestBipartite.lean": "1ae52d4ad15412b373c667a2e2be9767443de871fd654733f85e5ab517a86d98",
+    "lake-manifest.json": "21011d73e65ff1a2d3d56b003f44504add66a816011e362c694b158360a40d03",
+    "lakefile.toml": "993fa1e13b0e84d015137749f2bca0718ad45ddd6acee405c7d2c55be7fd05fa",
+    "lean-toolchain": "1dc122bea95eced86ba162cb44c850598acb453171bbe71eab444d0f5b1b9bf9",
+    "PAPER_MAP.md": "16bdde6c63f0638defb73c44ca7386021741ee609d33a5a72ea5213a613e35d8",
+    "README.md": "f517e318e5bc8bc101ec6914a1ab4d19abeda8eef857f206f16f54d44ce81c21",
+    "verification/axioms.txt": "6412f404b88d574b1a9ab3e5ad2883b5a21bb8a36d920e872b7beeff379e757f",
+    "verification/build.txt": "e15fa2f4419cf22194ccb0fc157a745e3ad21fb43576c2e36a934571c9d73324"
+  }
+}
