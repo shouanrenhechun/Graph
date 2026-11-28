@@ -1,0 +1,43 @@
+{
+  "verified_date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "lean": "4.35.0-rc3",
+  "mathlib_commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+  "dependency": "../ForestBipartite",
+  "dependency_public_commit": "affea4bd578531a1404f4f954f440aa445cfb591",
+  "paper_git_blob": "8f3951eb61cd322e49064a4aa31d41baeb93c034",
+  "paper_sha256": "48a4be4cefb4212bd86e46d4472b97c601846a4a404c9b87efd2c68129478f9d",
+  "audited_declarations": 22,
+  "kernel_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Full main extremal and property-squeeze theorems, transfer beta, all-k selection, coloring, integer closed forms, exact half threshold, connected/exact-degree variants, isolated-vertex correction, sparse transfer interfaces, full numerical table and pointwise forest consistency. See PAPER_MAP.md for excluded auxiliary statements.",
+  "files": {
+    ".gitignore": "7948e67b15cc30875a664400f9ef5b4536e58194ef5df233c2f16f075c3f75d4",
+    "Audit.lean": "cc2ee130d87a9040e581742c86610f72b55f547fe0614d31e88d3ae78901a0fd",
+    "build.ps1": "27328b0ff2ae0807e04b7185896e72980de11655a53930179a6a97cdd1de871c",
+    "DominationTransfer/Bounds.lean": "cfbec8e088c9d2268772ea6670dfc6726d0b81329243c8d2f0fd6d208a6c5aef",
+    "DominationTransfer/Coloring.lean": "9387af08893ffea62f61c5eacfde873765fe98b602943b5f840e13865a9d1894",
+    "DominationTransfer/Consistency.lean": "dff7b1a80c8c712b716fe11357b89d37101d401d84209b88022acb895aed9aee",
+    "DominationTransfer/Corona.lean": "bfdc1da3d9958c0ebe73375ae18f68d294374df4af1f14fcdbdf83b92faa963a",
+    "DominationTransfer/Degeneracy.lean": "2af378e7501057b8cd3958962659ee85b5cc441a013df7a27622a39fc561cd9c",
+    "DominationTransfer/Extremal.lean": "7e5e651f5a1184ae68d45b06a46c9a3fb4dc7f3ce02c2923bcd110abb8364240",
+    "DominationTransfer/Isolates.lean": "c1785aadaf039c3e827a9e66fbef8a7b3ae8726bda0a5cd858ccdf13852e25e8",
+    "DominationTransfer/Main.lean": "e99e769a08efa6b48aba342ac2ee0c64ad3305f46e006026bd95bc64a79d898a",
+    "DominationTransfer/Optimization.lean": "7f2e73073c22f8232f47d48b076edf5f2097e9ffe9841d4805ba77ae8facaee7",
+    "DominationTransfer/Selection.lean": "4a8b3692018fc2abf314c4aee68e0f97455e62dab5120ac76266d3e4da200419",
+    "DominationTransfer/Sparse.lean": "c51953a5d053e0f612d07a0ea94f55057e54b383767670268d60a0fd34643280",
+    "DominationTransfer/Transfer.lean": "6d0108b03e35b77bc840b577e657549c0fa1e2fa9ef5c4bd27bfeaeb8b0724a8",
+    "DominationTransfer/Values.lean": "19b0a828c8f0117f8683e1e55421cf497c3d9b6c89de9285eeb877edcf75d724",
+    "DominationTransfer.lean": "9611b771e4eac705a89fca6f1213e66d5ec3bf687c6b523b3806fa522420ed36",
+    "lake-manifest.json": "db80f54d23ac562b9b9cff09f16d8c0cba286748b5d4eb918cc4354999ac855e",
+    "lakefile.toml": "d63611ff5855e9fd10a1d6deceffbb61ed983c4885a5a136f2c7cbcf0ecf4090",
+    "lean-toolchain": "bc84812c94489d1e3e191baa1dc10d5eb684382d7fe9d2a5ab085e72c1c67e47",
+    "PAPER_MAP.md": "a54d6babbb192dfa6cd171118dc2d924f266a7c2333d85ce0c0c286e1380bc93",
+    "README.md": "b06d5d2b8915ce1004912ec38760ce2484f8d1a14a6d454806a3cc1e2d5b601c",
+    "verification/axioms.txt": "ff009b686e364453874b7efca624eed11d6aaf8664e782f4dff6b3c7d1fad8e2",
+    "verification/build.txt": "d1062dfadbc4bf1ae39193a1c838156822673a5b5ec44dfc6b89e04f18d3a4d1"
+  }
+}

@@ -1,0 +1,28 @@
+import DominationTransfer
+
+#print axioms DominationTransfer.degenerate_iff_order
+#print axioms DominationTransfer.transfer_beta
+#print axioms DominationTransfer.weighted_degenerate
+#print axioms DominationTransfer.degenerate_upper_bound
+#print axioms DominationTransfer.corona_gamma
+#print axioms DominationTransfer.main_exact_constant
+#print axioms DominationTransfer.property_squeeze
+#print axioms DominationTransfer.shared_mathlib_constants
+#print axioms DominationTransfer.exact_half_threshold
+#print axioms DominationTransfer.all_parameter_closed_form
+#print axioms DominationTransfer.connected_constants
+#print axioms DominationTransfer.exact_degree_constants
+#print axioms DominationTransfer.degenerate_one_iff_forest
+#print axioms DominationTransfer.gamma_forest_consistency
+#print axioms DominationTransfer.forest_consistency
+#print axioms DominationTransfer.isolated_additivity_closed
+#print axioms DominationTransfer.degenerate_isolated_additivity
+#print axioms DominationTransfer.isolated_property_upper
+#print axioms DominationTransfer.sparse_transfer
+#print axioms DominationTransfer.sparse_half_bound
+#print axioms DominationTransfer.sparse_degree_bound
+#print axioms DominationTransfer.table_delta12_k3
+
+#check DominationTransfer.main_exact_constant
+#check DominationTransfer.property_squeeze
+#check DominationTransfer.all_parameter_closed_form

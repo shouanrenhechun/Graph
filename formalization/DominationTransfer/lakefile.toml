@@ -1,0 +1,13 @@
+name = "DominationTransfer"
+version = "0.1.0"
+defaultTargets = ["DominationTransfer"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "ForestBipartite"
+path = "../ForestBipartite"
+
+[[lean_lib]]
+name = "DominationTransfer"

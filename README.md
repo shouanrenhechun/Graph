@@ -6,7 +6,7 @@
 
 Exact extremal constants, equality cases, and stability for structural domination, with sharp compensation for weighted induced degenerate selection.
 
-**已完成 Lean 核验：** [基础论文主定理的全参数形式化](formalization/ForestBipartite/README.md)已实际编译通过，覆盖共同精确常数、根式取整通项、小参数以及连通图和精确最大度版本。源码、论文对应表和公理依赖审计随工程公开。
+**两篇基础论文的主要定理已完成 Lean 核验：** [森林/二部支配工程](formalization/ForestBipartite/README.md)与[一般 k 退化转移及性质夹逼工程](formalization/DominationTransfer/README.md)均已实际编译通过。后者覆盖任意 k 的精确常数、最优参数、半数阈值、孤立点修正，并证明 k=1 时与前者逐图一致。源码、论文对应表和公理依赖审计随工程公开。
 
 ## 主要成果
 
@@ -64,7 +64,7 @@ c_{\Delta,k}=\frac12
 
 任何包含所有 k 退化图、且其成员都不含 Kₖ₊₂ 的图性质，也共享这个极值常数。
 
-[转移原理与性质夹逼 PDF](output/pdf/domination_transfer_hierarchy.pdf)
+[转移原理与性质夹逼 PDF](output/pdf/domination_transfer_hierarchy.pdf) · [Lean 主定理与性质夹逼](formalization/DominationTransfer/DominationTransfer/Extremal.lean) · [形式化说明](formalization/DominationTransfer/README.md)
 
 ### 3. 方向 A · 完整等号图与定量稳定性
 
@@ -301,6 +301,10 @@ python repro/zero-forcing/counterexample_verify.py
 
 ## Lean 形式化与核验
 
+目前两个工程均有实际构建与公理审计记录。一般转移工程通过 Lake 本地依赖复用森林工程，构建时请保持 `formalization/ForestBipartite` 与 `formalization/DominationTransfer` 两个目录相邻。
+
+### 森林支配与二部支配
+
 本仓库的 [ForestBipartite 工程](formalization/ForestBipartite/README.md)完成基础论文主定理 1.1 的完整证明链，**覆盖全部最大度参数，包含森林支配和二部支配两种真实上确界**。它使用 mathlib 的实际诱导无环图与二着色定义；核心存在性、全排列计数、加权森林选择、外部补全、叶冠锐例和整数优化均已证明。
 
 | 已形式化的结论 | 源码入口 |
@@ -311,19 +315,41 @@ python repro/zero-forcing/counterexample_verify.py
 | Δ = 1、2、3 的半数值，以及最大度六的共同极值 8/15 | [LowDegrees.lean](formalization/ForestBipartite/ForestBipartite/LowDegrees.lean) |
 | 论文逐节对应与尚未覆盖的附带命题 | [PAPER_MAP.md](formalization/ForestBipartite/PAPER_MAP.md) |
 
-**2026-11-29 已实际编译并审计通过。** Lean 与 mathlib 固定为 `v4.35.0-rc3`，mathlib 提交及依赖由工程文件锁定。最终定理仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`，没有 `sorry`、自定义公理或 `native_decide`。详见[构建记录](formalization/ForestBipartite/verification/build.txt)与[公理审计输出](formalization/ForestBipartite/verification/axioms.txt)。
+### 一般退化转移与性质夹逼
 
-首次配置请按[工程说明](formalization/ForestBipartite/README.md)安装固定版本并获取依赖缓存，随后运行：
+[DominationTransfer 工程](formalization/DominationTransfer/README.md)完成第二篇论文的主定理及主要推论，覆盖 **Δ ≥ 1、k ≥ 0 的全部参数**。一般转移定理显式使用孤立点封闭条件；性质夹逼定理只要求包含全部 k 退化图且成员禁 Kₖ₊₂，不误加遗传性或孤立点封闭性。
+
+| 已形式化的结论 | 源码入口 |
+| --- | --- |
+| 真实 beta 最大值、一般性质转移、任意 k 的加权选择 | [Transfer.lean](formalization/DominationTransfer/DominationTransfer/Transfer.lean) · [Selection.lean](formalization/DominationTransfer/DominationTransfer/Selection.lean) |
+| 全参数精确常数、性质夹逼及共同叶冠锐例 | [Extremal.lean](formalization/DominationTransfer/DominationTransfer/Extremal.lean) |
+| (k+1) 可着色与 mathlib 真实禁团图类、连通及恰最大度版本 | [Main.lean](formalization/DominationTransfer/DominationTransfer/Main.lean) |
+| 半数阈值、k=0 分支、一般根式取整通项 | [Bounds.lean](formalization/DominationTransfer/DominationTransfer/Bounds.lean) · [Optimization.lean](formalization/DominationTransfer/DominationTransfer/Optimization.lean) |
+| 孤立点修正，以及 k=1 与森林支配数逐图相等 | [Isolates.lean](formalization/DominationTransfer/DominationTransfer/Isolates.lean) · [Consistency.lean](formalization/DominationTransfer/DominationTransfer/Consistency.lean) |
+| 稀疏图选择输入的条件性预算接口、论文全部 20 项表值 | [Sparse.lean](formalization/DominationTransfer/DominationTransfer/Sparse.lean) · [Values.lean](formalization/DominationTransfer/DominationTransfer/Values.lean) |
+| 论文逐节对应及覆盖边界 | [PAPER_MAP.md](formalization/DominationTransfer/PAPER_MAP.md) |
+
+### 构建记录与范围
+
+**两个工程均于 2026-11-29 实际编译并审计通过。** Lean 与 mathlib 固定为 `v4.35.0-rc3`，具体提交及依赖由工程文件锁定。最终定理仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`，没有 `sorry`、自定义公理或 `native_decide`。
+
+- 森林工程：[构建记录](formalization/ForestBipartite/verification/build.txt) · [公理审计](formalization/ForestBipartite/verification/axioms.txt)。
+- 一般转移工程：[构建记录](formalization/DominationTransfer/verification/build.txt) · [22 项关键声明的公理审计](formalization/DominationTransfer/verification/axioms.txt)。
+
+首次配置请按[森林工程说明](formalization/ForestBipartite/README.md)与[转移工程说明](formalization/DominationTransfer/README.md)安装固定版本并获取依赖缓存，随后运行：
 
 ```sh
 cd formalization/ForestBipartite
 lake build
 lake env lean Audit.lean
+cd ../DominationTransfer
+lake build
+lake env lean Audit.lean
 ```
 
-当前范围是基础论文主定理及上述版本。孤立顶点修正、渐近展开、逐图差异例子及附录 A 尚未纳入；方向 A/B/C 和 QWSE 的一般定理也未由此工程完成形式化。
+一般转移工程已包含孤立顶点修正。固定 k 的渐近展开、逐图差异例子、§9 中具体退化划分与平面图四色输入的实例化，以及基础论文附录 A 尚未纳入；`Sparse.lean` 中的加权选择输入仍明确列为假设。方向 A/B/C 和 QWSE 的一般定理也未由这两个工程完成形式化。
 
-配套仓库 [Myproofone v0.1.0](https://github.com/shouanrenhechun/Myproofone/releases/tag/v0.1.0) 保留早期最大度至多六的二部支配工程。一般 k 退化支配转移的 [Lean 笔记](https://github.com/shouanrenhechun/Myproofone/blob/v0.1.0/notes/DominationTransfer.lean)仍属于独立的部分形式化，其编译与全参数一般转移定理尚待完整核验；这与本仓库已完成的森林/二部主定理工程分别说明。
+配套仓库 [Myproofone v0.1.0](https://github.com/shouanrenhechun/Myproofone/releases/tag/v0.1.0) 保留早期最大度至多六的二部支配工程及[一般转移的部分 Lean 笔记](https://github.com/shouanrenhechun/Myproofone/blob/v0.1.0/notes/DominationTransfer.lean)。历史笔记的状态以其说明为准；当前全参数一般转移主定理的完整核验见本仓库的 DominationTransfer 工程。
 
 ## 其他研究方向
 

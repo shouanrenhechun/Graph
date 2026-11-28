@@ -1,0 +1,30 @@
+'DominationTransfer.degenerate_iff_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.transfer_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.weighted_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.degenerate_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.corona_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.main_exact_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.property_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.shared_mathlib_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.exact_half_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.all_parameter_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.connected_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.exact_degree_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.degenerate_one_iff_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.gamma_forest_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.forest_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.isolated_additivity_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.degenerate_isolated_additivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.isolated_property_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.sparse_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.sparse_half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.sparse_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationTransfer.table_delta12_k3' depends on axioms: [propext, Classical.choice, Quot.sound]
+DominationTransfer.main_exact_constant (Δ k : ℕ) (hΔ : 1 ≤ Δ) :
+  DominationTransfer.cDegenerate Δ k = DominationTransfer.constant Δ k
+DominationTransfer.property_squeeze (Δ k : ℕ) (hΔ : 1 ≤ Δ) (P : DominationTransfer.PropertyFamily)
+  (hL : DominationTransfer.ContainsDegenerate k P) (hU : DominationTransfer.ForbidsClique k P) :
+  DominationTransfer.cProperty Δ k P hL = DominationTransfer.constant Δ k
+DominationTransfer.all_parameter_closed_form (Δ k : ℕ) (hΔ : 1 ≤ Δ) :
+  DominationTransfer.cDegenerate Δ k =
+    if Δ ≤ 2 * k + 3 then 1 / 2 else DominationTransfer.candidate Δ k (DominationTransfer.optimalParameter Δ k)
