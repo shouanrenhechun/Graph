@@ -1,0 +1,18 @@
+Verified 2026-12-01 Asia/Shanghai
+DirectionA v0.42.0
+Lean 4.35.0-rc3
+mathlib c55e6e786f49471c72fbddbec5415808896aec1e
+Command: ./build.ps1 (lake build; lake env lean Audit.lean)
+Exit: 0
+Build completed successfully (2992 jobs).
+Audited declarations: 1300 (1297 DirectionA, 3 reused); added this revision:20 public theorems and5 definitions
+Axiom closures contained in [propext, Classical.choice, Quot.sound]
+All196 proof modules imported by root library;198 Lean files scanned
+Code scan excluding nested comments/string literals: no placeholder proof, custom axiom or native_decide
+Recorded remaining mathematical boundary tasks from v0.41 are now handled with actual graph examples and actual minima/suprema.
+At-most-one-vertex selected-set property is hereditary for arbitrary vertex types but fails actual isolated extension on the edgeless Bool graph.
+Actual isolates-permitted ratio set over all finite vertex types defined. Any feasible actual property-domination minimum is at most graph order. Every positive-order edgeless graph forces the entire vertex set. For any property containing k-degenerate sets, the actual enlarged-class supremum is exactly1, for every degree bound including0. Sharp actual graphs exist at arbitrarily large order. No heredity, isolated-extension or forbidden-clique premise used.
+For any actual finite graph, subset and k, zero weights yield actual beta=mean=0. Actual P3 at k=0 has minimum degree>=1 yet zero-weight equality and non-TwinEdges.
+Actual P3 at positive unit weights has beta=3 for all k>=1. At k=1 the true mean is8/3, strictly below beta; at k=2 true capped-probability mean=beta=3 despite non-TwinEdges. The original forest sentence is clarified in BOUNDARY_NOTES.md, distinguishing full-set attainment from mean equality. The uncapped paper expression is not extended outside its minimum-degree assumptions.
+Earlier main results, full numerical table, global optimum products and mathlib matching bridge remain verified. Dependency source and original paper hashes unchanged.
+Scope: all previously recorded mathematical todo items cleared; a source wording clarification is explicitly documented. Open research questions and literature priority are not claimed resolved.

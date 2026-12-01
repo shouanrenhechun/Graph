@@ -6,7 +6,7 @@
 
 Exact extremal constants, equality cases, and stability for structural domination, with sharp compensation for weighted induced degenerate selection.
 
-**两篇基础论文的主要定理已完成 Lean 核验：** [森林/二部支配工程](formalization/ForestBipartite/README.md)与[一般 k 退化转移及性质夹逼工程](formalization/DominationTransfer/README.md)均已实际编译通过。后者覆盖任意 k 的精确常数、最优参数、半数阈值、孤立点修正，并证明 k=1 时与前者逐图一致。源码、论文对应表和公理依赖审计随工程公开。
+**基础两篇论文与方向 A 的主要数学结论已通过 Lean 4 形式化验证。** [森林/二部支配](formalization/ForestBipartite/README.md)、[一般退化转移与性质夹逼](formalization/DominationTransfer/README.md)、[方向 A 等号图与稳定性](formalization/DirectionA/README.md)三个工程均有实际构建与公理审计记录。方向 A 当前为 **v0.42.0**，包含 **196 个证明模块、198 个 Lean 文件、1300 项声明审计**，并覆盖完整稳定性数表、全局最优集计数、列表着色和渐近推广。可直接下载[含全部三个工程的验证包](output/lean/direction_A_formalization_v0.42.0.zip)；[原文旁注澄清](formalization/DirectionA/BOUNDARY_NOTES.md)随包公开。
 
 ## 主要成果
 
@@ -68,30 +68,35 @@ c_{\Delta,k}=\frac12
 
 ### 3. 方向 A · 完整等号图与定量稳定性
 
-在上述最大度图类中，刻画半数和严格高于半数两种范围的等号图。令 ℰΔ,ₖ 为对应的等号图族，定义极值亏损与顶点删除距离：
+**主要数学结论已完成 Lean 4 形式化验证，源码 v0.42.0 已公开。** 方向 A 延续前两篇的同一图类、精确常数与匹配归属转移，进一步刻画两种参数范围的全部等号图，并控制接近等号的图到极值结构的删点距离。
+
+令 ℰΔ,ₖ 为完整等号图族，定义真实极值亏损与最小删点距离：
 
 ```math
-\xi_{\Delta,k}(G)=C_{\Delta,k}n-\gamma_k(G),
+\xi_{\Delta,k}(G)=C_{\Delta,k}n-\gamma_k(G),\qquad
+r_{\Delta,k}(G)=\min\left\{|X|:G-X\in\mathcal E_{\Delta,k}\right\}.
 ```
+
+在 Δ≥2k+4 时，已形式化证明完整等号图恰为最优完全图叶冠的不交并，以及显式稳定性界
 
 ```math
-r_{\Delta,k}(G)
-=
-\min\left(
-|X|:\ G-X\in\mathcal E_{\Delta,k}
-\right).
+r_{\Delta,k}(G)\le\widehat K_{\Delta,k}\,\xi_{\Delta,k}(G),
+\qquad\widehat K_{\Delta,k}\le32\Delta^6.
 ```
 
-稿件给出显式参数常数 SΔ,ₖ，满足
+例如 Δ=6、k=1 时，精确参数稳定性系数为 **43200/7**；原文十行数表的精确值、整数取整及实际图删点推论均已验证。半数范围 Δ≤2k+3 的完整分类及临界、非临界稳定性也已形式化，包含独立支配的六点例外。
+
+全局最优支配集由真实连通分量上的局部最优集独立组合。严格高于半数的等号图，其全部最优集数量满足
 
 ```math
-r_{\Delta,k}(G)
-\le S_{\Delta,k}\,\xi_{\Delta,k}(G).
+|\mathrm{Opt}_k(G)|=\prod_{c\in\mathrm{Comp}(G)}\binom{m_c}{k+1},
 ```
 
-这将精确常数推进到等号分类，并定量控制接近等号的图与极值结构的距离。
+其中 m_c 为该分量叶冠的核心大小。不同分量可采用不同并列最优参数，空图也包含在公式内。列表着色精确常数、全部比例相变、固定内部比例的二阶展开、固定 k 的精细渐近以及 A6 的两种精确删点构造均有对应证明。
 
-[方向 A PDF](output/pdf/direction_A_equality_stability_proof.pdf)
+原文森林旁注另有[澄清说明](formalization/DirectionA/BOUNDARY_NOTES.md)：全体顶点达到最大可选权重，不自动意味着随机排列选择期望界取等；P₃、k=1、单位权重时二者分别为3和8/3。该说明与原PDF一同保留，引用时请同时核对。
+
+[方向 A PDF](output/pdf/direction_A_equality_stability_proof.pdf) · [Lean 源码与构建说明](formalization/DirectionA/README.md) · [论文逐项覆盖表](formalization/DirectionA/PAPER_MAP.md) · [完整验证 ZIP](output/lean/direction_A_formalization_v0.42.0.zip)
 
 ### 4. 方向 B · 最小度至少二时的半数界
 
@@ -301,7 +306,7 @@ python repro/zero-forcing/counterexample_verify.py
 
 ## Lean 形式化与核验
 
-目前两个工程均有实际构建与公理审计记录。一般转移工程通过 Lake 本地依赖复用森林工程，构建时请保持 `formalization/ForestBipartite` 与 `formalization/DominationTransfer` 两个目录相邻。
+目前三个工程均有实际构建与公理审计记录。Lake 本地依赖链为 `DirectionA → DominationTransfer → ForestBipartite`，构建时请保持这三个目录相邻；完整 ZIP 已包含三个工程的全部公开源码和依赖锁定文件。
 
 ### 森林支配与二部支配
 
@@ -329,12 +334,29 @@ python repro/zero-forcing/counterexample_verify.py
 | 稀疏图选择输入的条件性预算接口、论文全部 20 项表值 | [Sparse.lean](formalization/DominationTransfer/DominationTransfer/Sparse.lean) · [Values.lean](formalization/DominationTransfer/DominationTransfer/Values.lean) |
 | 论文逐节对应及覆盖边界 | [PAPER_MAP.md](formalization/DominationTransfer/PAPER_MAP.md) |
 
+### 方向 A：等号、稳定性与推广
+
+[DirectionA v0.42.0](formalization/DirectionA/README.md)包含196个证明模块、198个Lean文件，根库导入全部模块；[1300项声明的公理审计](formalization/DirectionA/verification/axioms.txt)包含复用的基础结果。当前已记录的数学待办已处理，原文措辞澄清单列于 [BOUNDARY_NOTES.md](formalization/DirectionA/BOUNDARY_NOTES.md)。
+
+| 已形式化的结论 | 源码入口 |
+| --- | --- |
+| 完整最优叶冠分量分类、外给分量同构到整图取等的双向接口 | [CoronaEqualityComponents.lean](formalization/DirectionA/DirectionA/CoronaEqualityComponents.lean) |
+| 精确参数及统一32Δ⁶稳定性、全部十行数表与取整 | [ExactCoronaStability.lean](formalization/DirectionA/DirectionA/ExactCoronaStability.lean) · [StabilityTable.lean](formalization/DirectionA/DirectionA/StabilityTable.lean) |
+| 全部半数等号图、非临界及两种临界稳定性 | [HalfRangeClassification.lean](formalization/DirectionA/DirectionA/HalfRangeClassification.lean) · [NoncriticalHalfDeletion.lean](formalization/DirectionA/DirectionA/NoncriticalHalfDeletion.lean) · [CriticalFinalStability.lean](formalization/DirectionA/DirectionA/CriticalFinalStability.lean) · [CubicFinalStability.lean](formalization/DirectionA/DirectionA/CubicFinalStability.lean) |
+| 任意真实分量上的最优集双射与二项式乘积，四圈2/6局部计数 | [OptimalComponentProducts.lean](formalization/DirectionA/DirectionA/OptimalComponentProducts.lean) · [SquareOptimalSets.lean](formalization/DirectionA/DirectionA/SquareOptimalSets.lean) |
+| 列表着色、比例相变与二阶展开、固定k精细渐近 | [ListColoring.lean](formalization/DirectionA/DirectionA/ListColoring.lean) · [MovingParameterLimit.lean](formalization/DirectionA/DirectionA/MovingParameterLimit.lean) · [MovingConstantExpansion.lean](formalization/DirectionA/DirectionA/MovingConstantExpansion.lean) · [FixedParameterExpansion.lean](formalization/DirectionA/DirectionA/FixedParameterExpansion.lean) |
+| A6两种完整等号类上的精确删点距离及任意近极值见证 | [HalfPathSharpness.lean](formalization/DirectionA/DirectionA/HalfPathSharpness.lean) · [AboveHalfSharpness.lean](formalization/DirectionA/DirectionA/AboveHalfSharpness.lean) |
+| mathlib完美匹配类型双射、孤点上确界1、零权刚性边界 | [PerfectMatchingAdapter.lean](formalization/DirectionA/DirectionA/PerfectMatchingAdapter.lean) · [IsolatesPermittedSupremum.lean](formalization/DirectionA/DirectionA/IsolatesPermittedSupremum.lean) · [BoundarySelectionExamples.lean](formalization/DirectionA/DirectionA/BoundarySelectionExamples.lean) |
+
+[方向 A 构建记录](formalization/DirectionA/verification/build.txt) · [验证清单与源码哈希](formalization/DirectionA/verification/manifest.json) · [ZIP 的 SHA-256](output/lean/direction_A_formalization_v0.42.0.zip.sha256)
+
 ### 构建记录与范围
 
-**两个工程均于 2026-11-29 实际编译并审计通过。** Lean 与 mathlib 固定为 `v4.35.0-rc3`，具体提交及依赖由工程文件锁定。最终定理仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`，没有 `sorry`、自定义公理或 `native_decide`。
+**基础两个工程于2026-11-29、方向A v0.42.0于2026-12-01实际编译并审计通过。** Lean 与 mathlib 固定为 `v4.35.0-rc3`，具体提交及依赖由工程文件锁定。最终定理仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`，没有 `sorry`、自定义公理或 `native_decide`。
 
 - 森林工程：[构建记录](formalization/ForestBipartite/verification/build.txt) · [公理审计](formalization/ForestBipartite/verification/axioms.txt)。
 - 一般转移工程：[构建记录](formalization/DominationTransfer/verification/build.txt) · [22 项关键声明的公理审计](formalization/DominationTransfer/verification/axioms.txt)。
+- 方向A工程：[构建记录](formalization/DirectionA/verification/build.txt) · [1300项声明公理审计](formalization/DirectionA/verification/axioms.txt) · [论文覆盖表](formalization/DirectionA/PAPER_MAP.md)。
 
 首次配置请按[森林工程说明](formalization/ForestBipartite/README.md)与[转移工程说明](formalization/DominationTransfer/README.md)安装固定版本并获取依赖缓存，随后运行：
 
@@ -345,9 +367,12 @@ lake env lean Audit.lean
 cd ../DominationTransfer
 lake build
 lake env lean Audit.lean
+cd ../DirectionA
+lake build
+lake env lean Audit.lean
 ```
 
-一般转移工程已包含孤立顶点修正。固定 k 的渐近展开、逐图差异例子、§9 中具体退化划分与平面图四色输入的实例化，以及基础论文附录 A 尚未纳入；`Sparse.lean` 中的加权选择输入仍明确列为假设。方向 A/B/C 和 QWSE 的一般定理也未由这两个工程完成形式化。
+一般转移工程已包含孤立顶点修正。固定k的精细渐近、cor(C₄,2)逐图差异例子以及方向A的主要结论现由DirectionA工程验证，并与基础两稿衔接。转移论文§9中具体退化划分、平面图四色输入的实例化及基础论文附录A，不因方向A工程的发布自动视为已形式化；`Sparse.lean` 中的加权选择输入仍明确列为假设。方向B、方向C和QWSE的其他一般定理不在本次方向A核验声明内。
 
 配套仓库 [Myproofone v0.1.0](https://github.com/shouanrenhechun/Myproofone/releases/tag/v0.1.0) 保留早期最大度至多六的二部支配工程及[一般转移的部分 Lean 笔记](https://github.com/shouanrenhechun/Myproofone/blob/v0.1.0/notes/DominationTransfer.lean)。历史笔记的状态以其说明为准；当前全参数一般转移主定理的完整核验见本仓库的 DominationTransfer 工程。
 

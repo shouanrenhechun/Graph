@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+build.log
+audit.log
+integral-cache.log

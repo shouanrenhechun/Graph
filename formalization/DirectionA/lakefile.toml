@@ -1,0 +1,13 @@
+name = "DirectionA"
+version = "0.42.0"
+defaultTargets = ["DirectionA"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "DominationTransfer"
+path = "../DominationTransfer"
+
+[[lean_lib]]
+name = "DirectionA"
